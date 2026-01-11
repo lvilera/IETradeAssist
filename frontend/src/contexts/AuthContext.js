@@ -35,13 +35,19 @@ export const AuthProvider = ({ children }) => {
       const response = await apiClient.post('/auth/login', { email, password });
       const { access_token, user } = response.data;
       
-      setToken(access_token);
-      setUser(user);
+      console.log('[AuthContext] Login successful:', user.email);
+      
+      // Store in localStorage first
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(user));
       
+      // Then update state
+      setToken(access_token);
+      setUser(user);
+      
       return { success: true };
     } catch (error) {
+      console.error('[AuthContext] Login failed:', error);
       return { 
         success: false, 
         error: error.response?.data?.detail || 'Login failed' 
@@ -59,13 +65,19 @@ export const AuthProvider = ({ children }) => {
       });
       const { access_token, user } = response.data;
       
-      setToken(access_token);
-      setUser(user);
+      console.log('[AuthContext] Registration successful:', user.email);
+      
+      // Store in localStorage first
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(user));
       
+      // Then update state
+      setToken(access_token);
+      setUser(user);
+      
       return { success: true };
     } catch (error) {
+      console.error('[AuthContext] Registration failed:', error);
       return { 
         success: false, 
         error: error.response?.data?.detail || 'Registration failed' 
@@ -74,6 +86,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    console.log('[AuthContext] Logging out');
     setToken(null);
     setUser(null);
     localStorage.removeItem('token');
