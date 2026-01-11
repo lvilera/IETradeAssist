@@ -36,7 +36,10 @@ const RegisterPage = () => {
     const result = await register(formData.name, formData.email, formData.password, formData.language);
     
     if (result.success) {
-      navigate('/dashboard');
+      // Small delay to ensure state is updated
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 100);
     } else {
       setError(result.error);
     }
