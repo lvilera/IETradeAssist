@@ -14,23 +14,27 @@ export const AuthProvider = ({ children }) => {
     const savedUser = localStorage.getItem('user');
     
     if (savedToken && savedUser) {
-      setToken(savedToken);
-      setUser(JSON.parse(savedUser));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${savedToken}`;
+      try {
+        setToken(savedToken);
+        setUser(JSON.parse(savedUser));
+      } catch (e) {
+        console.error('Error parsing saved user data:', e);
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+      }
     }
     setLoading(false);
   }, []);
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post(`${API}/auth/login`, { email, password });
+      const response = await apiClient.post('/auth/login', { email, password });
       const { access_token, user } = response.data;
       
       setToken(access_token);
       setUser(user);
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(user));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
       
       return { success: true };
     } catch (error) {
@@ -43,7 +47,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password, language = 'en') => {
     try {
-      const response = await axios.post(`${API}/auth/register`, { 
+      const response = await apiClient.post('/auth/register', { 
         name, 
         email, 
         password,
@@ -55,7 +59,6 @@ export const AuthProvider = ({ children }) => {
       setUser(user);
       localStorage.setItem('token', access_token);
       localStorage.setItem('user', JSON.stringify(user));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
       
       return { success: true };
     } catch (error) {
@@ -71,7 +74,6 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    delete axios.defaults.headers.common['Authorization'];
   };
 
   return (
