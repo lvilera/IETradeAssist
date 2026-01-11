@@ -31,7 +31,7 @@ const ChatPage = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post(`${API}/chat`, {
+      const response = await apiClient.post('/chat', {
         message: input,
         session_id: sessionId,
         language: language,
