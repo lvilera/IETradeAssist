@@ -18,7 +18,7 @@ import TemplatesPage from './pages/TemplatesPage';
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
-  const { user, loading } = useAuth();
+  const { user, token, loading } = useAuth();
   
   if (loading) {
     return (
@@ -31,7 +31,8 @@ const ProtectedRoute = ({ children }) => {
     );
   }
   
-  if (!user) {
+  // Check both user and token for authentication
+  if (!user || !token) {
     return <Navigate to="/login" replace />;
   }
   
