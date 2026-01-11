@@ -39,7 +39,7 @@ const TemplatesPage = () => {
     setResult(null);
 
     try {
-      const response = await axios.post(`${API}/documents/generate-template`, {
+      const response = await apiClient.post('/documents/generate-template', {
         template_type: templateType,
         data: templateData,
         language: language,
