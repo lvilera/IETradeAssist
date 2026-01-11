@@ -36,7 +36,7 @@ const DocumentsPage = () => {
     formData.append('language', language);
 
     try {
-      const response = await axios.post(`${API}/documents/analyze?language=${language}`, formData, {
+      const response = await apiClient.post(`/documents/analyze?language=${language}`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       setResult(response.data);
