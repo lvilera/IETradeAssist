@@ -13,12 +13,16 @@ export const AuthProvider = ({ children }) => {
     const savedToken = localStorage.getItem('token');
     const savedUser = localStorage.getItem('user');
     
+    console.log('[AuthContext] Initializing, token exists:', !!savedToken, 'user exists:', !!savedUser);
+    
     if (savedToken && savedUser) {
       try {
+        const parsedUser = JSON.parse(savedUser);
         setToken(savedToken);
-        setUser(JSON.parse(savedUser));
+        setUser(parsedUser);
+        console.log('[AuthContext] User restored from localStorage:', parsedUser.email);
       } catch (e) {
-        console.error('Error parsing saved user data:', e);
+        console.error('[AuthContext] Error parsing saved user data:', e);
         localStorage.removeItem('token');
         localStorage.removeItem('user');
       }
