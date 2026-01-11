@@ -23,7 +23,7 @@ const HSCodePage = () => {
     setResult(null);
 
     try {
-      const response = await axios.post(`${API}/hs-code/lookup`, {
+      const response = await apiClient.post('/hs-code/lookup', {
         product_description: description,
         language: language,
       });
