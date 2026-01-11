@@ -38,7 +38,7 @@ const FreightPage = () => {
     setResult(null);
 
     try {
-      const response = await axios.post(`${API}/freight/calculate`, {
+      const response = await apiClient.post('/freight/calculate', {
         ...formData,
         weight_kg: parseFloat(formData.weight_kg),
         volume_m3: parseFloat(formData.volume_m3),
