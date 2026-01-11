@@ -29,7 +29,7 @@ const IncotermsPage = () => {
     setResult(null);
 
     try {
-      const response = await axios.post(`${API}/incoterms/explain`, {
+      const response = await apiClient.post('/incoterms/explain', {
         ...formData,
         product_value: parseFloat(formData.product_value),
         language: language,
